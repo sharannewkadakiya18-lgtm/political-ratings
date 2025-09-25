@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>India Politician Ratings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <!-- Tailwind via CDN for quick styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900">
+  <header class="max-w-6xl mx-auto px-4 py-6">
+    <h1 class="text-3xl font-bold">India Politician Ratings</h1>
+    <p id="meta" class="text-sm text-stone-600 mt-1">Last updated: <span id="lastUpdated">–</span></p>
+    <p class="text-xs text-stone-500 mt-1">
+      Disclaimer: Informational only. Ratings are aggregated figures you provide. Add sources per entry.
+    </p>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pb-16">
+    <!-- Controls -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+      <input id="search" class="input" type="text" placeholder="Search by name, state, party…" />
+      <select id="partyFilter" class="input">
+        <option value="">All Parties</option>
+      </select>
+      <select id="sortBy" class="input">
+        <option value="ratingDesc">Sort: Rating ↓</option>
+        <option value="ratingAsc">Sort: Rating ↑</option>
+        <option value="nameAsc">Sort: Name A–Z</option>
+        <option value="stateAsc">Sort: State A–Z</option>
+      </select>
+    </section>
+
+    <!-- Chart -->
+    <section class="bg-white rounded-2xl shadow p-4 mb-8">
+      <h2 class="text-xl font-semibold mb-2">Top 10 by Rating</h2>
+      <canvas id="topChart" height="120"></canvas>
+    </section>
+
+    <!-- Table -->
+    <section class="bg-white rounded-2xl shadow overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead class="bg-stone-100">
+            <tr>
+              <th class="th">Name</th>
+              <th class="th">Party</th>
+              <th class="th">State</th>
+              <th class="th">Role</th>
+              <th class="th">Rating</th>
+              <th class="th">Method</th>
+              <th class="th">Sample</th>
+              <th class="th">Date</th>
+              <th class="th">Source</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="noResults" class="hidden p-6 text-center text-stone-500">No matches</div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 pb-8 text-xs text-stone-500">
+    <p>Data schema: name, party, state, role, rating (0–100), method, sample, date, source_url.</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

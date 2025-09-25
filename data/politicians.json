@@ -1,0 +1,38 @@
+{
+  "last_updated": "2025-09-24",
+  "items": [
+    {
+      "name": "Narendra Modi",
+      "party": "BJP",
+      "state": "Gujarat",
+      "role": "Prime Minister",
+      "rating": 63,
+      "method": "Online poll, weighted",
+      "sample": 12000,
+      "date": "2025-09-01",
+      "source_url": "https://example.com/source-mod"
+    },
+    {
+      "name": "Rahul Gandhi",
+      "party": "INC",
+      "state": "Kerala (Wayanad)",
+      "role": "MP",
+      "rating": 48,
+      "method": "Phone survey",
+      "sample": 8500,
+      "date": "2025-09-03",
+      "source_url": "https://example.com/source-rahul"
+    },
+    {
+      "name": "Mamata Banerjee",
+      "party": "AITC",
+      "state": "West Bengal",
+      "role": "Chief Minister",
+      "rating": 55,
+      "method": "Mixed mode",
+      "sample": 5700,
+      "date": "2025-08-26",
+      "source_url": "https://example.com/source-mamata"
+    }
+  ]
+}
